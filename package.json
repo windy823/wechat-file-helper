@@ -1,0 +1,43 @@
+{
+  "name": "wechat-file-helper-focus",
+  "version": "1.0.0",
+  "description": "始终置顶的微信文件传输助手桌面小窗",
+  "main": "main.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable",
+    "icon": "python scripts/gen_icon.py"
+  },
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "electronDist": "node_modules/electron/dist",
+    "appId": "com.local.wechatfilehelper",
+    "productName": "微信文件传输助手",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "assets/**/*"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "portable": {
+      "artifactName": "微信文件传输助手.exe"
+    }
+  }
+}
